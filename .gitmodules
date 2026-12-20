@@ -1,0 +1,3 @@
+[submodule "Protocols/fly_ctrl_protocol"]
+	path = Protocols/fly_ctrl_protocol
+	url = W:/Magister_work/fly_ctrl_protocol.git

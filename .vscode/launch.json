@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ST-LINK | Flash & Debug",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "stlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/Remote_fly_ctrl_SW.elf",
+      "device": "STM32F407VE",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build Debug"
+    },
+    {
+      "name": "J-Link | Flash & Debug",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/Remote_fly_ctrl_SW.elf",
+      "device": "STM32F407VE",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build Debug",
+      "serverArgs": [
+        "-speed",
+        "1000"
+      ]
+    }
+  ]
+}

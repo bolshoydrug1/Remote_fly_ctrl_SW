@@ -53,28 +53,30 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED1_Pin|Power_DO2_Pin|Reset_RaSH_Pin|PWM_Pin
-                          |GPIO_PIN_10|GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13
-                          |GPIO_PIN_14|GPIO_PIN_15|LED2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, LED1_Pin|Reset_RaSH_Pin|LED2_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, SS_LoRa_Pin|CS_BMP280_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, Power_DO2_Pin|PWM_Pin|DO1_Pin|DO2_Pin
+                          |DO3_Pin|DO4_Pin|DO5_Pin|DO6_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(SS_RaSH_GPIO_Port, SS_RaSH_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, SS_LoRa_Pin|CS_BMP280_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(Reset_LoRa_GPIO_Port, Reset_LoRa_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(SS_RaSH_GPIO_Port, SS_RaSH_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(Reset_LoRa_GPIO_Port, Reset_LoRa_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pins : LED1_Pin Power_DO2_Pin Reset_RaSH_Pin PWM_Pin
-                           PE10 PE11 PE12 PE13
-                           PE14 PE15 LED2_Pin */
-  GPIO_InitStruct.Pin = LED1_Pin|Power_DO2_Pin|Reset_RaSH_Pin|PWM_Pin
-                          |GPIO_PIN_10|GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13
-                          |GPIO_PIN_14|GPIO_PIN_15|LED2_Pin;
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOD, DO10_Pin|DO9_Pin|DO8_Pin|DO7_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : LED1_Pin Power_DO2_Pin PWM_Pin DO1_Pin
+                           DO2_Pin DO3_Pin DO4_Pin DO5_Pin
+                           DO6_Pin LED2_Pin */
+  GPIO_InitStruct.Pin = LED1_Pin|Power_DO2_Pin|PWM_Pin|DO1_Pin
+                          |DO2_Pin|DO3_Pin|DO4_Pin|DO5_Pin
+                          |DO6_Pin|LED2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -84,57 +86,74 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pin = SS_LoRa_Pin|CS_BMP280_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pin : SS_RaSH_Pin */
   GPIO_InitStruct.Pin = SS_RaSH_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   HAL_GPIO_Init(SS_RaSH_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PC5 */
-  GPIO_InitStruct.Pin = GPIO_PIN_5;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  /*Configure GPIO pin : DIO0_LoRa_Pin */
+  GPIO_InitStruct.Pin = DIO0_LoRa_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  HAL_GPIO_Init(DIO0_LoRa_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PB0 PB2 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_2;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  /*Configure GPIO pins : DIO1_LoRa_Pin DIO0_RaSH_Pin */
+  GPIO_InitStruct.Pin = DIO1_LoRa_Pin|DIO0_RaSH_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pin : Reset_LoRa_Pin */
   GPIO_InitStruct.Pin = Reset_LoRa_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(Reset_LoRa_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PE7 */
-  GPIO_InitStruct.Pin = GPIO_PIN_7;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  /*Configure GPIO pin : DIO1_RaSH_Pin */
+  GPIO_InitStruct.Pin = DIO1_RaSH_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+  HAL_GPIO_Init(DIO1_RaSH_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PD8 PD9 PD10 PD11
-                           PD12 PD13 PD14 PD15
-                           PD4 PD5 PD6 PD7 */
-  GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9|GPIO_PIN_10|GPIO_PIN_11
-                          |GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15
-                          |GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  /*Configure GPIO pin : Reset_RaSH_Pin */
+  GPIO_InitStruct.Pin = Reset_RaSH_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(Reset_RaSH_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : DI12_Pin DI11_Pin DI10_Pin DI9_Pin
+                           DI8_Pin DI7_Pin DI6_Pin DI5_Pin
+                           DI1_Pin DI2_Pin DI3_Pin DI4_Pin */
+  GPIO_InitStruct.Pin = DI12_Pin|DI11_Pin|DI10_Pin|DI9_Pin
+                          |DI8_Pin|DI7_Pin|DI6_Pin|DI5_Pin
+                          |DI1_Pin|DI2_Pin|DI3_Pin|DI4_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PD0 PD1 PD2 PD3 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3;
+  /*Configure GPIO pins : DO10_Pin DO9_Pin DO8_Pin DO7_Pin */
+  GPIO_InitStruct.Pin = DO10_Pin|DO9_Pin|DO8_Pin|DO7_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 6, 0);
+  HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+
+  HAL_NVIC_SetPriority(EXTI2_IRQn, 6, 0);
+  HAL_NVIC_EnableIRQ(EXTI2_IRQn);
+
+  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 6, 0);
+  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 
 }
 

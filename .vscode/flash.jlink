@@ -1,0 +1,5 @@
+r
+loadfile Remote_fly_ctrl_SW.elf
+r
+g
+exit

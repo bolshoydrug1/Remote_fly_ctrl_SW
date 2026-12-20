@@ -1,0 +1,167 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure Debug",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": [
+        "--preset",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${config:cortex-debug.armToolchainPath};${env:Path}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Debug",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": [
+        "--build",
+        "--preset",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${config:cortex-debug.armToolchainPath};${env:Path}"
+        }
+      },
+      "dependsOn": "Configure Debug",
+      "problemMatcher": "$gcc",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Flash Debug (ST-LINK)",
+      "type": "process",
+      "dependsOn": "Build Debug",
+      "options": {
+        "cwd": "${workspaceFolder}/build/Debug"
+      },
+      "command": "${config:cortex-debug.stm32cubeprogrammer}/STM32_Programmer_CLI.exe",
+      "args": [
+        "-c",
+        "port=SWD",
+        "freq=1000",
+        "-w",
+        "Remote_fly_ctrl_SW.elf",
+        "-v",
+        "-rst"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Debug (J-Link)",
+      "type": "process",
+      "dependsOn": "Build Debug",
+      "options": {
+        "cwd": "${workspaceFolder}/build/Debug"
+      },
+      "command": "C:/Program Files/SEGGER/JLink_V996a/JLink.exe",
+      "args": [
+        "-Device",
+        "STM32F407VE",
+        "-If",
+        "SWD",
+        "-Speed",
+        "1000",
+        "-AutoConnect",
+        "1",
+        "-ExitOnError",
+        "1",
+        "-CommanderScript",
+        "${workspaceFolder}/.vscode/flash.jlink"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure Release",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": [
+        "--preset",
+        "Release"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${config:cortex-debug.armToolchainPath};${env:Path}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Release",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": [
+        "--build",
+        "--preset",
+        "Release"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${config:cortex-debug.armToolchainPath};${env:Path}"
+        }
+      },
+      "dependsOn": "Configure Release",
+      "problemMatcher": "$gcc",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "label": "Flash Release (ST-LINK)",
+      "type": "process",
+      "dependsOn": "Build Release",
+      "options": {
+        "cwd": "${workspaceFolder}/build/Release"
+      },
+      "command": "${config:cortex-debug.stm32cubeprogrammer}/STM32_Programmer_CLI.exe",
+      "args": [
+        "-c",
+        "port=SWD",
+        "freq=1000",
+        "-w",
+        "Remote_fly_ctrl_SW.elf",
+        "-v",
+        "-rst"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Release (J-Link)",
+      "type": "process",
+      "dependsOn": "Build Release",
+      "options": {
+        "cwd": "${workspaceFolder}/build/Release"
+      },
+      "command": "C:/Program Files/SEGGER/JLink_V996a/JLink.exe",
+      "args": [
+        "-Device",
+        "STM32F407VE",
+        "-If",
+        "SWD",
+        "-Speed",
+        "1000",
+        "-AutoConnect",
+        "1",
+        "-ExitOnError",
+        "1",
+        "-CommanderScript",
+        "${workspaceFolder}/.vscode/flash.jlink"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
